@@ -1302,7 +1302,7 @@ The `style` attribute of the repeater widget controls the behaviour of repeater 
 ```yaml
 html_content:
     type: richeditor
-    toolbarButtons: bold|italic||insertLink|insertImage
+    toolbarButtons: bold|italic||link|image
     size: huge
 ```
 
@@ -1313,10 +1313,8 @@ Option | Description
 The available toolbar buttons are:
 
 ```
-undo, redo, bold, italic, underline, strikeThrough, subscript, superscript, clearFormatting, selectAll, paragraphFormat, paragraphStyle, inlineStyle, inlineClass, fontFamily, fontSize, color, emoticons, align, alignLeft, alignCenter, alignRight, alignJustify, formatOL, formatUL, outdent, indent, quote, insertHR, insertLink, insertImage, insertVideo, insertAudio, insertFile, insertTable, specialCharacters, print, html, fullscreen
+undo, redo, cut, copy, paste, copyformat, bold, italic, underline, strikethrough, subscript, superscript, eraser, selectall, paragraph, paragraphStyle, inlineStyle, classSpan, font, fontsize, lineHeight, brush, emoticons, align, left, center, right, justify, ol, ul, outdent, indent, quote, hr, link, image, video, audio, file, table, symbols, find, spellcheck, print, preview, source, fullsize
 ```
-
-These are the button names of Froala, the editor Winter used before v1.3, so existing toolbar settings keep working. Jodit's own buttons can be named too, by their [Jodit names](https://xdsoft.net/jodit/docs/modules/toolbar.html), for example `cut`, `copy`, `paste`, `copyformat`, `find`, `lineHeight`, `preview` and `spellcheck`.
 
 #### Extending the rich editor
 
