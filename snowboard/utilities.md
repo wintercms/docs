@@ -234,11 +234,11 @@ The sanitizer utility will strip all attributes that start with `on` (usually JS
 
 It is available both as a global function (`wnSanitize(html)`) and as a Snowboard plugin.
 
-The following example shows how the Froala WYSIWYG editor can be hooked into to protect against a clipboard injection / self-XSS attack.
+The backend rich editor already runs pasted HTML through the sanitizer. The following example shows how a [Jodit](https://xdsoft.net/jodit/) editor of your own can be hooked into to protect against a clipboard injection / self-XSS attack.
 
 ```js
-$froalaEditor.on('froalaEditor.paste.beforeCleanup', function (ev, editor, clipboard_html) {
-    return Snowboard.sanitizer().sanitize(clipboard_html);
+jodit.events.on('beforePasteInsert', function (html) {
+    return Snowboard.sanitizer().sanitize(html);
 });
 ```
 

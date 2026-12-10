@@ -1297,26 +1297,44 @@ The `style` attribute of the repeater widget controls the behaviour of repeater 
 
 ### Rich editor / WYSIWYG
 
-`richeditor` - renders a visual editor for rich formatted text, also known as a WYSIWYG editor.
+`richeditor` - renders a visual editor for rich formatted text, also known as a WYSIWYG editor. The editor is [Jodit](https://xdsoft.net/jodit/).
 
 ```yaml
 html_content:
     type: richeditor
-    toolbarButtons: bold|italic
+    toolbarButtons: bold|italic||insertLink|insertImage
     size: huge
 ```
 
 Option | Description
 ------------- | -------------
-`toolbarButtons` | which buttons to show on the editor toolbar.
+`toolbarButtons` | which buttons to show on the editor toolbar, separated by `|`. An empty name (`||`) adds a separator, and `-` starts a new toolbar row.
 
 The available toolbar buttons are:
 
 ```
-fullscreen, bold, italic, underline, strikeThrough, subscript, superscript, fontFamily, fontSize, |, color, emoticons, inlineStyle, paragraphStyle, |, paragraphFormat, align, formatOL, formatUL, outdent, indent, quote, insertHR, -, insertLink, insertImage, insertVideo, insertAudio, insertFile, insertTable, undo, redo, clearFormatting, selectAll, html
+undo, redo, bold, italic, underline, strikeThrough, subscript, superscript, clearFormatting, selectAll, paragraphFormat, paragraphStyle, inlineStyle, inlineClass, fontFamily, fontSize, color, emoticons, align, alignLeft, alignCenter, alignRight, alignJustify, formatOL, formatUL, outdent, indent, quote, insertHR, insertLink, insertImage, insertVideo, insertAudio, insertFile, insertTable, specialCharacters, print, html, fullscreen
 ```
 
-> **NOTE**: `|` will insert a vertical separator line in the toolbar and `-` a horizontal one.
+These are the button names of Froala, the editor Winter used before v1.3, so existing toolbar settings keep working. Jodit's own buttons can be named too, by their [Jodit names](https://xdsoft.net/jodit/docs/modules/toolbar.html), for example `cut`, `copy`, `paste`, `copyformat`, `find`, `lineHeight`, `preview` and `spellcheck`.
+
+#### Extending the rich editor
+
+To change the editor's [Jodit options](https://xdsoft.net/jodit/docs/classes/config.Config.html), listen for the `formwidgets.richeditor.beforeInit` Snowboard event, which receives the widget and the options before the editor starts. The `formwidgets.richeditor.init` event follows once it has, and the Jodit instance is at `widget.jodit`.
+
+```js
+Snowboard.addPlugin('myRichEditorOptions', class extends Snowboard.Singleton {
+    listens() {
+        return { 'formwidgets.richeditor.beforeInit': 'beforeInit' };
+    }
+
+    beforeInit(widget, options) {
+        options.toolbarSticky = true;
+    }
+});
+```
+
+> **NOTE:** Plugins written for the Froala editor keep working through a compatibility layer that provides `$.FroalaEditor`. It is deprecated and will be removed in a later version, so new code should use the events above.
 
 ### Sensitive
 
